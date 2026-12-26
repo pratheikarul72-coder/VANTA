@@ -21,7 +21,7 @@ The idea started as a simple Python project, but I wanted to take it further and
 ## How to Run
 **1. Clone the repository**
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/pratheikarul72-coder/VANTA.git
 ```
 **2. Open the project folder**
 ```bash
