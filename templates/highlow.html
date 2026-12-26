@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | High or Low</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <h2>HIGH OR LOW</h2>
+        <p>PREDICT THE NEXT NUMBER</p>
+
+        <div class="balance">
+            VIRTUAL BALANCE: {{ balance }} COINS
+        </div>
+        <div class="game">
+            {% if current_number is defined %}
+                <h2>CURRENT NUMBER</h2>
+                <div id="highlowNumber" class="highlow-number">
+                    {{ current_number }}
+                </div>
+                {% if next_number is defined %}
+                    <h2>NEXT NUMBER: {{ next_number }}</h2>
+                    <h2 class="game-result
+                        {% if 'WIN' in result %}win-result
+                        {% elif 'LOSE' in result %}lose-result
+                        {% elif 'DRAW' in result %}draw-result
+                        {% endif %}">
+                        {{ result }}
+                    </h2>
+                    <a href="/high-low">
+                        <button>PLAY AGAIN</button>
+                    </a>
+                {% else %}
+                    <form action="/high-low" method="POST"
+                          onsubmit="return revealNumber(this)">
+                        <h3>ENTER YOUR BET</h3>
+                        <input
+                            type="number"
+                            name="bet"
+                            min="1"
+                            max="{{ balance }}"
+                            placeholder="Enter your bet"
+                            required
+                        >
+                        <br><br>
+                        <button type="submit" name="guess" value="high">
+                            HIGHER
+                        </button>
+                        <button type="submit" name="guess" value="low">
+                            LOWER
+                        </button>
+                    </form>
+                {% endif %}
+            {% endif %}
+            {% if message %}
+                <h3>{{ message }}</h3>
+            {% endif %}
+        </div>
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+    </div>
+    <script>
+        function revealNumber(form) {
+            const number = document.getElementById("highlowNumber");
+            number.classList.add("highlow-reveal");
+            const buttons = form.querySelectorAll("button");
+            buttons.forEach(function(button) {
+                button.disabled = true;
+            });
+            setTimeout(function() {
+                form.submit();
+            }, 1200);
+            return false;
+        }
+    </script>
+</body>
+</html>

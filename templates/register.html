@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <p>CREATE YOUR PLAYER ACCOUNT</p>
+        <div class="game">
+            <h2>REGISTER</h2>
+            {% if error %}
+                <p>{{ error }}</p>
+            {% endif %}
+            <form action="/register" method="POST">
+                <input type="text" name="username" placeholder="Enter username" required>
+                <br><br>
+                <input type="password" name="password" placeholder="Enter password" required>
+                <br><br>
+                <button type="submit">CREATE ACCOUNT</button>
+            </form>
+            <p>Already have an account?</p>
+            <a href="/login">LOGIN</a>
+        </div>
+        <a href="/">BACK HOME</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Coin Flip</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>VANTA</h1>
+        <h2>COIN FLIP</h2>
+        <p>HEADS OR TAILS?</p>
+
+        <div class="balance">
+            VIRTUAL BALANCE: {{ balance }} COINS
+        </div>
+
+        <div class="game">
+
+            <div id="coin" class="coin">🪙</div>
+
+            <form action="/flip-coin" method="POST" onsubmit="return flipAnimation(this)">
+
+                <h3>MAKE YOUR PREDICTION</h3>
+
+                <select name="guess" required>
+                    <option value="HEADS">HEADS</option>
+                    <option value="TAILS">TAILS</option>
+                </select>
+
+                <h3>ENTER YOUR BET</h3>
+
+                <input
+                    type="number"
+                    name="bet"
+                    min="1"
+                    max="{{ balance }}"
+                    placeholder="Enter coins"
+                    required
+                >
+
+                <br>
+
+                <button type="submit" id="flipButton">
+                    FLIP COIN
+                </button>
+
+            </form>
+
+            {% if coin_result %}
+                <h2>RESULT: {{ coin_result }}</h2>
+
+                <h2 class="game-result
+                    {% if 'WIN' in result %}win-result
+                    {% elif 'LOSE' in result %}lose-result
+                    {% elif 'DRAW' in result %}draw-result
+                    {% endif %}">
+                    {{ result }}
+                </h2>
+
+            {% elif message %}
+                <h3>{{ message }}</h3>
+            {% else %}
+                <p>MAKE YOUR MOVE!</p>
+            {% endif %}
+
+        </div>
+
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+
+    </div>
+
+    <script>
+        function flipAnimation(form) {
+            document.getElementById("coin").classList.add("coin-spin");
+
+            document.getElementById("flipButton").disabled = true;
+            document.getElementById("flipButton").innerText = "FLIPPING...";
+
+            setTimeout(function() {
+                form.submit();
+            }, 1200);
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>

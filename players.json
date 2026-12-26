@@ -1,0 +1,14 @@
+{
+    "Dan": {
+        "password": "scrypt:32768:8:1$lzAG1jaumiuNUEtJ$5ad9e407f66cce07dd39488ac825e2a2695f1536e34292815d07172e6ae282786238429963b689482119ed20a1fe8becef192457f15cb676052cdbcf9126becd",
+        "balance": 1000
+    },
+    "Superman": {
+        "password": "scrypt:32768:8:1$VdURYZqSiyVgbhji$fa51141007342cea179028fa6c89bf8eaa625348eab7b0d5e6d596d522e4ddd39c4c4fc732621d54745e5bcefd709c29fd54d9cada6056e24fd35d763ccc7e73",
+        "balance": 1000
+    },
+    "Dan_1": {
+        "password": "scrypt:32768:8:1$C4FOpQ9LUS9Hoshy$a2596fa8cc26c2926dcf75cab78989b821076a94cd2217c43f1e29117fff5fc866735e41c34e691ae60bf731525166217b0cff830dbf8433208b4e08999eea17",
+        "balance": 850
+    }
+}

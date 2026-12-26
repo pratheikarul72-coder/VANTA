@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Blackjack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <h2>BLACKJACK</h2>
+        <p>REACH 21 WITHOUT GOING OVER!</p>
+        <div class="balance">
+            VIRTUAL BALANCE: {{ balance }} COINS
+        </div>
+        <div class="game">
+            {% if not player_cards %}
+                <h2>PLACE YOUR BET</h2>
+                {% if message %}
+                    <h3>{{ message }}</h3>
+                {% endif %}
+                <form action="/blackjack" method="POST">
+                    <input
+                        type="number"
+                        name="bet"
+                        min="1"
+                        max="{{ balance }}"
+                        placeholder="Enter your bet"
+                        required
+                    >
+                    <br><br>
+                    <button type="submit" name="action" value="start">
+                        START GAME
+                    </button>
+                </form>
+            {% else %}
+                <h2>YOUR CARDS</h2>
+                <div class="cards">
+                    {% for card in player_cards %}
+                        <span class="card">{{ card }}</span>
+                    {% endfor %}
+                </div>
+                <h2>YOUR TOTAL: {{ total }}</h2>
+                {% if game_over %}
+                    <h2>DEALER'S CARDS</h2>
+                    <h2>DEALER TOTAL: {{ dealer_total }}</h2>
+                    <h2 class="game-result
+                        {% if 'WIN' in result or 'BLACKJACK' in result %}win-result
+                        {% elif 'LOSE' in result or 'BUST' in result %}lose-result
+                        {% elif 'DRAW' in result %}draw-result
+                        {% endif %}">
+                        {{ result }}
+                    </h2>
+                    <a href="/blackjack">
+                        <button>PLAY AGAIN</button>
+                    </a>
+                {% else %}
+                    <h2>DEALER'S VISIBLE CARD: {{ dealer_total }}</h2>
+                    <form action="/blackjack" method="POST">
+                        <button type="submit" name="action" value="draw">
+                            DRAW CARD
+                        </button>
+                        <button type="submit" name="action" value="stand">
+                            STAND
+                        </button>
+                    </form>
+                    {% if result %}
+                        <h3>{{ result }}</h3>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        </div>
+        <br>
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+    </div>
+</body>
+</html>

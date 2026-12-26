@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Dice Roll</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <h2>DICE CHALLENGE</h2>
+        <p>PREDICT THE NUMBER. TEST YOUR LUCK.</p>
+
+        <div class="game">
+            <form action="/roll-dice" method="POST" onsubmit="return startRoll()">
+
+                <h2>YOUR PREDICTION</h2>
+
+                <select name="guess" id="guess" required>
+                    <option value="">SELECT A NUMBER</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+
+                <div class="dice" id="dice">🎲</div>
+
+                <button type="submit" id="rollButton">ROLL DICE</button>
+
+                <button type="button" id="shakeButton">
+                    ENABLE SHAKE CONTROLS
+                </button>
+
+                <p id="shakeStatus">Choose your prediction, then shake your phone!</p>
+
+            </form>
+
+            {{% if dice_result %}
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        document.getElementById("dice").classList.remove("rolling");
+                    });
+                </script>
+
+                <h2>YOU ROLLED {{ dice_result }}!</h2>
+
+                <h2 class="game-result
+                    {% if 'WIN' in result %}win-result
+                    {% elif 'LOSE' in result %}lose-result
+                    {% elif 'DRAW' in result %}draw-result
+                    {% endif %}">
+                    {{ result }}
+                </h2>
+            {% else %}
+                <p>Ready to roll?</p>
+            {% endif %}
+        </div>
+
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+    </div>
+
+    <script>
+        let isRolling = false;
+        let lastShakeTime = 0;
+
+        const dice = document.getElementById("dice");
+        const rollButton = document.getElementById("rollButton");
+        const shakeButton = document.getElementById("shakeButton");
+        const shakeStatus = document.getElementById("shakeStatus");
+        const guess = document.getElementById("guess");
+        const diceForm = document.querySelector('form[action="/roll-dice"]');
+
+        function startRoll() {
+            if (isRolling) {
+                return false;
+            }
+
+            if (!guess.value) {
+                shakeStatus.textContent = "Choose your prediction first!";
+                return false;
+            }
+
+            isRolling = true;
+            dice.classList.add("rolling");
+            rollButton.disabled = true;
+            rollButton.innerText = "ROLLING...";
+            shakeButton.disabled = true;
+
+            return true;
+        }
+
+        async function enableShake() {
+            if (!window.DeviceMotionEvent) {
+                shakeStatus.textContent =
+                    "Shake controls are not supported on this device.";
+                return;
+            }
+
+            if (typeof DeviceMotionEvent.requestPermission === "function") {
+                try {
+                    const permission =
+                        await DeviceMotionEvent.requestPermission();
+
+                    if (permission !== "granted") {
+                        shakeStatus.textContent =
+                            "Motion permission was not granted.";
+                        return;
+                    }
+                } catch (error) {
+                    shakeStatus.textContent =
+                        "Could not enable motion controls.";
+                    return;
+                }
+            }
+
+            window.addEventListener("devicemotion", handleMotion);
+
+            shakeStatus.textContent =
+                "SHAKE CONTROLS ON! Shake your phone to roll.";
+
+            shakeButton.textContent = "SHAKE CONTROLS ON";
+            shakeButton.disabled = true;
+        }
+
+        function handleMotion(event) {
+            if (isRolling) return;
+
+            const acceleration = event.accelerationIncludingGravity;
+
+            if (!acceleration) return;
+
+            const total =
+                Math.abs(acceleration.x || 0) +
+                Math.abs(acceleration.y || 0) +
+                Math.abs(acceleration.z || 0);
+
+            const now = Date.now();
+
+            if (total > 35 && now - lastShakeTime > 1500) {
+                if (!guess.value) {
+                    shakeStatus.textContent =
+                        "Choose your prediction first!";
+                    return;
+                }
+
+                lastShakeTime = now;
+
+                if (startRoll()) {
+                    diceForm.submit();
+                }
+            }
+        }
+
+        shakeButton.addEventListener("click", enableShake);
+    </script>
+</body>
+</html>

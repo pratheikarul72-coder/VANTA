@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Gaming Arena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="arena-body">
+    <div class="container arena-container">
+        <h1 class="vanta-title">VANTA</h1>
+        <h2 class="arena-subtitle">THE GAMING ARENA</h2>
+        <p class="welcome">WELCOME, {{ username }}</p>
+        <div class="balance">
+            VIRTUAL BALANCE: {{ balance }} COINS
+        </div>
+        <p class="choose-text">SELECT YOUR EXPERIENCE</p>
+        <div class="game-grid">
+            <div class="game">
+                <h2>🎲 DICE ROLL</h2>
+                <p>Roll the dice and test your luck.</p>
+                <a href="/dice"><button>PLAY NOW</button></a>
+            </div>
+            <div class="game">
+                <h2>🪙 COIN FLIP</h2>
+                <p>Heads or tails? Make your choice.</p>
+                <a href="/coin-flip"><button>PLAY NOW</button></a>
+            </div>
+            <div class="game">
+                <h2>🃏 BLACKJACK</h2>
+                <p>Get closer to 21 without going over.</p>
+                <a href="/blackjack"><button>PLAY NOW</button></a>
+            </div>
+            <div class="game">
+                <h2>🍀 LUCKY ROLL</h2>
+                <p>Find the lucky number.</p>
+                <a href="/lucky-roll"><button>PLAY NOW</button></a>
+            </div>
+            <div class="game">
+                <h2>🔢 HIGH OR LOW</h2>
+                <p>Predict the next number.</p>
+                <a href="/high-low"><button>PLAY NOW</button></a>
+            </div>
+        </div>
+        <a href="/logout">
+            <button class="logout-button">LOG OUT</button>
+        </a>
+    </div>
+</body>
+</html>

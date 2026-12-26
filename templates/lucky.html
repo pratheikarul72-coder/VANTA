@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Lucky Roll</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <h2>LUCKY ROLL</h2>
+        <p>FIND THE SECRET NUMBER</p>
+        <div class="balance">
+            VIRTUAL BALANCE: {{ balance }} COINS
+        </div>
+        <div class="game">
+            <div id="luckyNumber" class="lucky-number">?</div>
+            <form action="/lucky-roll" method="POST"
+                  onsubmit="return spinLuckyNumber(this)">
+                <h3>YOUR PREDICTION</h3>
+                <input
+                    type="number"
+                    name="guess"
+                    min="1"
+                    max="10"
+                    placeholder="Choose 1 to 10"
+                    required
+                >
+                <h3>YOUR BET</h3>
+                <input
+                    type="number"
+                    name="bet"
+                    min="1"
+                    max="{{ balance }}"
+                    placeholder="Enter your bet"
+                    required
+                >
+                <br>
+                <button type="submit" id="luckyButton">
+                    ROLL NUMBER
+                </button>
+            </form>
+            {% if result is defined %}
+                <h2 class="game-result
+                    {% if 'WIN' in result %}win-result
+                    {% elif 'LOSE' in result %}lose-result
+                    {% elif 'DRAW' in result %}draw-result
+                    {% endif %}">
+                    {{ result }}
+                </h2>
+                {% if lucky_number is defined %}
+                    <h2>LUCKY NUMBER: {{ lucky_number }}</h2>
+                {% endif %}
+            {% endif %}
+            {% if message %}
+                <h3>{{ message }}</h3>
+            {% endif %}
+        </div>
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+    </div>
+    <script>
+        function spinLuckyNumber(form) {
+            const number = document.getElementById("luckyNumber");
+            const button = document.getElementById("luckyButton");
+            number.classList.add("number-spin");
+            button.disabled = true;
+            button.innerText = "ROLLING...";
+            setTimeout(function() {
+                form.submit();
+            }, 1200);
+            return false;
+        }
+    </script>
+</body>
+</html>
