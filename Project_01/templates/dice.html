@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANTA | Dice Roll</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>VANTA</h1>
+        <h2>DICE CHALLENGE</h2>
+        <p>PREDICT THE NUMBER. TEST YOUR LUCK.</p>
+        <div class="game">
+            <form action="/roll-dice" method="POST" onsubmit="startRoll()">
+                <h2>YOUR PREDICTION</h2>
+                <select name="guess" id="guess" required>
+                    <option value="">SELECT A NUMBER</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+                <div class="dice" id="dice">🎲</div>
+                <button type="submit" id="rollButton">ROLL DICE</button>
+            </form>
+            {% if dice_result %}
+                <h2>YOU ROLLED {{ dice_result }}!</h2>
+
+                <h2 class="game-result
+                    {% if 'WIN' in result %}win-result
+                    {% elif 'LOSE' in result %}lose-result
+                    {% elif 'DRAW' in result %}draw-result
+                    {% endif %}">
+                    {{ result }}
+                </h2>
+            {% else %}
+                <p>Ready to roll?</p>
+            {% endif %}
+        </div>
+        <a href="/arena">
+            <button>BACK TO LOBBY</button>
+        </a>
+    </div>
+    <script>
+        function startRoll() {
+            document.getElementById("dice").classList.add("rolling");
+            document.getElementById("rollButton").disabled = true;
+            document.getElementById("rollButton").innerText = "ROLLING...";
+        }
+    </script>
+</body>
+</html>
